@@ -416,7 +416,7 @@ const initScene = () => {
                             baseWaterColor: Cesium.Color.fromCssColorString("#62809b"),
                             blendColor: new Cesium.Color(0, 1, 0.699, 1),
                             // specularMap: Material.DefaultImageId,
-                            normalMap: "https://cesium.com/downloads/cesiumjs/releases/1.103/files/Build/Cesium/Assets/Textures/waterNormals.jpg",
+                            normalMap: "https://registry.npmmirror.com/cesium/1.103.0/files/Build/Cesium/Assets/Textures/waterNormals.jpg",
                             frequency: 1000,
                             animationSpeed: 0.01,
                             amplitude: 2,

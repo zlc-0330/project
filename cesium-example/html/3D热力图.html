@@ -11,14 +11,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>3D热力图</title>
-    <link rel="stylesheet" href="https://file.threehub.cn/js/cesium/style.css">
-    <script type="importmap">
-        {
-            "imports": {
-                "cesium": "https://file.threehub.cn/js/cesium/Cesium.js"
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.103.0/Build/Cesium/Widgets/widgets.css">
+    <script src="https://cdn.jsdelivr.net/npm/cesium@1.103.0/Build/Cesium/Cesium.js"></script>
     <style>
         body {
             margin: 0;
@@ -42,7 +36,7 @@
 <body>
     <div id="box"></div>
     <script type="module">
-        import {
+        const {
             EllipsoidSurfaceAppearance,
             GeometryInstance,
             Material,
@@ -53,8 +47,8 @@
             ImageryLayer,
             ImageMaterialProperty,
             Entity,
-        } from "cesium";
-        import * as Cesium from "cesium";
+        } = Cesium;
+        const Cesium2 = Cesium;
 
         /* ----------------------------------------------------heatMap类----------------------------------------------- */
         var HeatmapConfig = {
@@ -1145,18 +1139,17 @@
 
             baseLayerPicker: false, //是否显示图层选择器，右上角图层选择按钮
 
-            baseLayer: Cesium.ImageryLayer.fromProviderAsync(
-                Cesium.ArcGisMapServerImageryProvider.fromUrl(
-                    "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
-                )
-            ),
-
             fullscreenButton: false, //是否显示全屏按钮，右下角全屏选择按钮
 
             timeline: false, //是否显示时间轴
 
             infoBox: false, //是否显示信息框
         });
+        viewer.imageryLayers.addImageryProvider(
+            new Cesium.ArcGisMapServerImageryProvider({
+                url: "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+            })
+        );
 
         viewer._cesiumWidget._creditContainer.style.display = "none";
 
