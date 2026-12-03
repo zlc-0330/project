@@ -1,0 +1,310 @@
+/* =========================================================
+   张立春 · WebGIS 前端开发 作品集
+   极简风格：一条干净顶栏（logo + 作品集 + GitHub 图标）
+   + 浅色内容区 + 大图卡片网格。无 Hero、无搜索、无作者署名。
+   ========================================================= */
+
+:root {
+  --brand: #2563eb;
+  --brand-deep: #1d4ed8;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #94a3b8;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --line: rgba(15, 23, 42, .07);
+  --head-1: #0b1220;
+  --head-2: #101a30;
+  --head-ink: #eaf1ff;
+  --head-ink-2: rgba(226, 236, 252, .66);
+  --r: 16px;
+  --sh-1: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px -12px rgba(15, 23, 42, .12);
+  --sh-2: 0 4px 12px rgba(15, 23, 42, .06), 0 24px 48px -24px rgba(37, 99, 235, .28);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+img { -webkit-user-drag: none; user-select: none; }
+a { text-decoration: none; -webkit-tap-highlight-color: transparent; }
+
+/* =========================================================
+   极简顶栏
+   ========================================================= */
+.main[data-v-a283aac2] {
+  height: 100vh !important;
+  background: var(--bg) !important;
+}
+
+.top[data-v-a283aac2] {
+  height: 64px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 28px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+.top-title[data-v-a283aac2] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px;
+}
+
+.top-title[data-v-a283aac2] .logo {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.top-title-text[data-v-a283aac2] {
+  margin-left: 0 !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: .3px;
+  color: var(--ink) !important;
+}
+
+/* 右侧 GitHub 图标（去掉圆圈背景，更简洁） */
+.top[data-v-a283aac2] .el-menu--horizontal {
+  border-bottom: none !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.top[data-v-a283aac2] .el-menu--horizontal > .el-menu-item {
+  display: none !important;
+}
+
+.gitLink[data-v-a283aac2] {
+  display: flex !important;
+  align-items: center !important;
+  height: auto !important;
+  width: auto !important;
+}
+
+.gitLink[data-v-a283aac2] img {
+  width: 22px !important;
+  height: 22px !important;
+  opacity: .55;
+  transition: opacity .2s;
+}
+
+.gitLink[data-v-a283aac2] img:hover {
+  opacity: 1;
+}
+
+/* =========================================================
+   隐藏冗余后台元素
+   ========================================================= */
+.bar[data-v-a283aac2] { display: none !important; }
+.center .nav[data-v-a283aac2] { display: none !important; }
+
+.center[data-v-a283aac2] {
+  height: calc(100vh - 64px) !important;
+  display: flex !important;
+  overflow: hidden !important;
+}
+
+.content[data-v-a283aac2] {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.navigation-parent[data-v-a283aac2] {
+  width: 100% !important;
+  height: 100% !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.navigation-parent[data-v-a283aac2]::-webkit-scrollbar { width: 10px; }
+.navigation-parent[data-v-a283aac2]::-webkit-scrollbar-track { background: transparent; }
+.navigation-parent[data-v-a283aac2]::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, .14);
+  border-radius: 8px;
+  border: 3px solid var(--bg);
+}
+
+.navigation[data-v-a283aac2] .el-divider { display: none !important; }
+
+.navigation[data-v-a283aac2] {
+  width: 100% !important;
+  padding: 30px 44px 44px !important;
+  box-sizing: border-box !important;
+}
+
+/* 分区标题 */
+.navigation[data-v-a283aac2]::before {
+  content: "精选项目";
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 22px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  color: var(--ink);
+}
+
+.navigation[data-v-a283aac2]::after {
+  content: "WebGIS · 三维可视化";
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+/* =========================================================
+   卡片网格
+   ========================================================= */
+.examples[data-v-a283aac2] {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+  grid-column-gap: 24px !important;
+  grid-row-gap: 24px !important;
+  width: 100% !important;
+  height: calc(100% - 48px) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+.examples-item[data-v-a283aac2] {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* =========================================================
+   卡片：全图 + 底部标题
+   ========================================================= */
+.box[data-v-a283aac2] {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  color: var(--ink) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r) !important;
+  box-shadow: var(--sh-1) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  transition: transform .35s cubic-bezier(.2, .7, .2, 1),
+    box-shadow .35s, border-color .35s;
+}
+
+.examples-item[data-v-a283aac2]:hover .box[data-v-a283aac2] {
+  transform: translateY(-4px);
+  border-color: rgba(37, 99, 235, .35) !important;
+  box-shadow: var(--sh-2) !important;
+}
+
+.box[data-v-a283aac2] > div[title] {
+  order: 0;
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #eef1f6;
+}
+
+.box[data-v-a283aac2] .el-image.image {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  line-height: 0;
+}
+
+.box[data-v-a283aac2] .el-image.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+.examples-item[data-v-a283aac2]:hover .box[data-v-a283aac2] .el-image.image img {
+  transform: scale(1.05);
+}
+
+.box[data-v-a283aac2] .author { display: none !important; }
+
+.box[data-v-a283aac2] .name-content {
+  order: 1;
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  padding: 14px 18px !important;
+  box-sizing: border-box;
+  background: var(--surface);
+}
+
+.box[data-v-a283aac2] .name-content .text {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color .25s;
+}
+
+.examples-item[data-v-a283aac2]:hover .box[data-v-a283aac2] .name-content .text {
+  color: var(--brand);
+}
+
+.box[data-v-a283aac2] .name-content .overBox { display: none !important; }
+
+/* =========================================================
+   响应式
+   ========================================================= */
+@media (max-width: 1279px) {
+  .examples[data-v-a283aac2] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .top[data-v-a283aac2] { padding: 0 16px !important; }
+  .navigation[data-v-a283aac2] { padding: 18px 16px 28px !important; }
+  .examples[data-v-a283aac2] {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: repeat(6, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}

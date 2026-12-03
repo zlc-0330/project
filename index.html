@@ -1,26 +1,49 @@
 <!--
- * @Author: zhanglichun 954751293@qq.com
- * @Date: 2026-07-03 10:09:01
- * @LastEditors: zhanglichun 954751293@qq.com
- * @LastEditTime: 2026-07-03 10:32:11
- * @FilePath: \project\index.html
- * @Description: 这是默认设置,请设置`customMade`, 打开koroFileHeader查看配置 进行设置: https://github.com/OBKoro1/koro1FileHeader/wiki/%E9%85%8D%E7%BD%AE
+  * @Author: zhanglichun 954751293@qq.com
+  * @Date: 2026-07-03 10:09:01
+  * @LastEditors: zhanglichun 954751293@qq.com
+  * @LastEditTime: 2026-11-29 11:40:00
+  * @FilePath: \project\index.html
+  * @Description: WebGIS 前端开发工程师个人作品集首页
 -->
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="zh-CN" class="dark">
 
 <head>
   <meta charset="UTF-8" />
-  <title>Open Three</title>
-  <meta name="description" content="项目案例" />
-  <meta name="keywords" content="three,three.js,cesium,cesium.js,webgl,examples,editor,shader,code,模型,渲染,3d案例,三维案例,编辑器" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="./files/site/logo.svg" />
+  <title>张立春 · WebGIS 前端开发工程师 | 三维可视化作品集</title>
+  <meta name="description" content="张立春，WebGIS 前端开发工程师，专注 Cesium / Mapbox / Three.js 三维可视化与 WebGL 地图开发，沉淀三维地球、雷达电磁、智能机理、介质模型等项目案例。" />
+  <meta name="keywords" content="WebGIS,前端开发,三维可视化,Cesium,Mapbox,Three.js,WebGL,地图开发,作品集,张立春" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1020" />
+  <link rel="icon" type="image/svg+xml" href="./files/site/globe.svg" />
+  <link rel="stylesheet" href="./assets/personal.css" />
   <script type="module" src="./config/config.js"></script>
 </head>
 
 <body>
   <div id="app"></div>
+
+  <!-- 清除模板自带的上游仓库徽章（隐藏且无效的占位请求） -->
+  <script>
+    (function () {
+      var bad = /img\.shields\.io|laobi\.icu|z2586300277/;
+      function clean(root) {
+        if (!root) return;
+        root.querySelectorAll('img[src]').forEach(function (img) {
+          if (bad.test(img.src)) img.remove();
+        });
+      }
+      clean(document.getElementById('app'));
+      new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          m.addedNodes.forEach(function (n) {
+            if (n.nodeType === 1) clean(n);
+          });
+        });
+      }).observe(document.getElementById('app'), { childList: true, subtree: true });
+    })();
+  </script>
 </body>
 
 </html>

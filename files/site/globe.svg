@@ -1,0 +1,19 @@
+<svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="globeGrad" x1="100" y1="100" x2="924" y2="924" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8ab8ff"/>
+      <stop offset="0.5" stop-color="#3a86ff"/>
+      <stop offset="1" stop-color="#1f5fd6"/>
+    </linearGradient>
+    <radialGradient id="globeHi" cx="34%" cy="28%" r="72%">
+      <stop stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="512" cy="512" r="492" fill="url(#globeGrad)"/>
+  <circle cx="512" cy="512" r="492" fill="url(#globeHi)"/>
+  <ellipse cx="512" cy="512" rx="492" ry="172" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="26"/>
+  <ellipse cx="512" cy="512" rx="172" ry="492" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="26"/>
+  <path d="M244 336c92-48 176-48 268 0s176 48 268 0" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="24" stroke-linecap="round"/>
+  <path d="M244 688c92 48 176 48 268 0s176-48 268 0" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="24" stroke-linecap="round"/>
+</svg>

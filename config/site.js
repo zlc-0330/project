@@ -2,13 +2,10 @@ const { hostname } = window.location
 
 if (!('codeMirror_vscode_theme' in localStorage)) localStorage.setItem('codeMirror_vscode_theme', 'true')
 
+// 框架资源统一使用本地 assets，不依赖任何第三方账号域名
 let domain = './assets'
 
-if (/github.io/.test(hostname)) domain = 'https://z2586300277.github.io/assets'
-
-else if (window.FIX_HOST) domain = window.FIX_HOST + '/assets'
-
-// else if ([/localhost/, /127.0.0.1/, /192.168/].some(r => r.test(hostname))) domain = 'https://z2586300277.github.io/assets'
+if (window.FIX_HOST) domain = window.FIX_HOST + '/assets'
 
 const HTML_link = document.createElement('link')
 
